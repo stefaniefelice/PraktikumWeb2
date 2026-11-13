@@ -3,10 +3,33 @@
 @section('content')
 <h1>{{ $project->title }}</h1>
 <p class="text-muted">
-    Kategori: {{ $project->category?->name ?? '-' }} |
-    Teknologi: {{ $project->tech_stack }}
+    Kategori: {{ $project->category?->name ?? '-' }}
+    @if ($project->project_date)
+        | Tanggal: {{ $project->project_date->format('d M Y') }}
+    @endif
 </p>
+
+@if ($project->short_description)
+    <p class="lead">{{ $project->short_description }}</p>
+@endif
 <p>{{ $project->description }}</p>
+
+<p>
+    @forelse ($project->technologies as $technology)
+        <span class="badge badge-secondary">{{ $technology->name }}</span>
+    @empty
+        Teknologi: {{ $project->tech_stack }}
+    @endforelse
+</p>
+
+<p>
+    @if ($project->project_url)
+        <a href="{{ $project->project_url }}" class="btn btn-primary btn-sm" target="_blank" rel="noopener">Buka Project</a>
+    @endif
+    @if ($project->repository_url)
+        <a href="{{ $project->repository_url }}" class="btn btn-outline-secondary btn-sm" target="_blank" rel="noopener">Repository</a>
+    @endif
+</p>
 
 @if ($project->thumbnail)
     <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->title }}" class="img-fluid mb-4" style="max-width:480px">

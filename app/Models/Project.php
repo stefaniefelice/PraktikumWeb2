@@ -8,16 +8,32 @@ class Project extends Model
 {
     protected $fillable = [
         'title',
+        'slug',
+        'short_description',
         'description',
         'tech_stack',
         'category_id',
-        'thumbnail',
         'status',
+        'project_date',
+        'is_featured',
+        'project_url',
+        'repository_url',
+        'thumbnail',
+    ];
+
+    protected $casts = [
+        'project_date' => 'date',
+        'is_featured' => 'boolean',
     ];
 
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function technologies()
+    {
+        return $this->belongsToMany(Technology::class);
     }
 
     public function images()

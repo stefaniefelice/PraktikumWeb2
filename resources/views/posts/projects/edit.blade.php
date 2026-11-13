@@ -27,12 +27,17 @@
     </div>
 
     <div class="form-group">
-        <label for="description">Deskripsi</label>
-        <textarea id="description" name="description" rows="3" class="form-control">{{ old('description', $project->description) }}</textarea>
+        <label for="short_description">Deskripsi Singkat</label>
+        <input type="text" id="short_description" name="short_description" class="form-control" value="{{ old('short_description', $project->short_description) }}">
     </div>
 
     <div class="form-group">
-        <label for="tech_stack">Teknologi</label>
+        <label for="description">Deskripsi Lengkap</label>
+        <textarea id="description" name="description" rows="4" class="form-control">{{ old('description', $project->description) }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="tech_stack">Teknologi (teks)</label>
         <input type="text" id="tech_stack" name="tech_stack" class="form-control" value="{{ old('tech_stack', $project->tech_stack) }}">
     </div>
 
@@ -47,11 +52,41 @@
     </div>
 
     <div class="form-group">
+        <label>Technologies</label><br>
+        @foreach ($technologies as $technology)
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" name="technologies[]" id="tech{{ $technology->id }}" value="{{ $technology->id }}" @checked(in_array($technology->id, old('technologies', $project->technologies->pluck('id')->all())))>
+                <label class="form-check-label" for="tech{{ $technology->id }}">{{ $technology->name }}</label>
+            </div>
+        @endforeach
+    </div>
+
+    <div class="form-group">
         <label for="status">Status</label>
         <select id="status" name="status" class="form-control">
             <option value="published" @selected(old('status', $project->status) === 'published')>Published</option>
             <option value="draft" @selected(old('status', $project->status) === 'draft')>Draft</option>
         </select>
+    </div>
+
+    <div class="form-group">
+        <label for="project_date">Tanggal Project</label>
+        <input type="date" id="project_date" name="project_date" class="form-control" value="{{ old('project_date', $project->project_date?->format('Y-m-d')) }}">
+    </div>
+
+    <div class="form-group form-check">
+        <input type="checkbox" class="form-check-input" id="is_featured" name="is_featured" value="1" @checked(old('is_featured', $project->is_featured))>
+        <label class="form-check-label" for="is_featured">Project unggulan</label>
+    </div>
+
+    <div class="form-group">
+        <label for="project_url">URL Project</label>
+        <input type="text" id="project_url" name="project_url" class="form-control" value="{{ old('project_url', $project->project_url) }}">
+    </div>
+
+    <div class="form-group">
+        <label for="repository_url">URL Repository</label>
+        <input type="text" id="repository_url" name="repository_url" class="form-control" value="{{ old('repository_url', $project->repository_url) }}">
     </div>
 
     <div class="form-group">

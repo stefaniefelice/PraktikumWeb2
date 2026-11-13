@@ -12,6 +12,24 @@
     <a href="{{ route('admin.dashboard') }}">Dashboard</a>
 </p>
 
+<form method="GET" action="{{ route('projects.index') }}" class="form-inline mb-3">
+    <input type="text" name="search" class="form-control mr-2 mb-2" placeholder="Cari judul..." value="{{ request('search') }}">
+
+    <select name="status" class="form-control mr-2 mb-2">
+        <option value="">Semua status</option>
+        <option value="published" @selected(request('status') === 'published')>Published</option>
+        <option value="draft" @selected(request('status') === 'draft')>Draft</option>
+    </select>
+
+    <button type="submit" class="btn btn-primary mb-2 mr-2">Cari</button>
+
+    @if (request()->anyFilled(['search', 'status']))
+        <a href="{{ route('projects.index') }}" class="btn btn-outline-secondary mb-2">Reset</a>
+    @endif
+</form>
+
+<p class="text-muted">{{ $projects->total() }} project ditemukan</p>
+
 <table class="table">
     <thead>
         <tr>
@@ -48,8 +66,10 @@
                 </td>
             </tr>
         @empty
-            <tr><td colspan="5">Belum ada project.</td></tr>
+            <tr><td colspan="5">Tidak ada project yang cocok.</td></tr>
         @endforelse
     </tbody>
 </table>
+
+{{ $projects->links() }}
 @endsection

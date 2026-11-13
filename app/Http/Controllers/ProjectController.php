@@ -4,43 +4,68 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Project;
+use App\Models\Technology;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class ProjectController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        return view('posts.projects.index', [
-            'projects' => Project::with('category')->latest()->get(),
-        ]);
+        $projects = Project::with('category')
+            ->when($request->search, fn ($q, $s) =>
+                $q->where(fn ($w) => $w->where('title', 'like', "%{$s}%")
+                    ->orWhere('short_description', 'like', "%{$s}%")))
+            ->when($request->status, fn ($q, $st) => $q->where('status', $st))
+            ->latest()
+            ->orderByDesc('id')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('posts.projects.index', compact('projects'));
     }
 
     public function create()
     {
         return view('posts.projects.create', [
-            'categories' => Category::all(),
+            'categories' => Category::orderBy('name')->get(),
+            'technologies' => Technology::orderBy('name')->get(),
         ]);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'title' => 'required|max:255',
+            'title' => 'required|max:255|unique:projects,title',
+            'short_description' => 'nullable|max:255',
             'description' => 'required',
             'tech_stack' => 'required|max:255',
             'category_id' => 'required|exists:categories,id',
-            'status' => 'required|in:published,draft',
+            'status' => 'required|in:draft,published',
+            'project_date' => 'nullable|date',
+            'project_url' => 'nullable|url|max:255',
+            'repository_url' => 'nullable|url|max:255',
+            'technologies' => 'nullable|array',
+            'technologies.*' => 'exists:technologies,id',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp'
                 . '|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        $validated['slug'] = Str::slug($validated['title']);
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('thumbnail')) {
             $validated['thumbnail'] = $request->file('thumbnail')
                 ->store('projects/thumbnails', 'public');
         }
 
-        Project::create($validated);
+        $technologyIds = $validated['technologies'] ?? [];
+        unset($validated['technologies']); // bukan kolom projects
+
+        $project = Project::create($validated);
+        $project->technologies()->attach($technologyIds);
 
         return redirect()->route('projects.index')
             ->with('success', 'Project berhasil ditambahkan.');
@@ -54,22 +79,35 @@ class ProjectController extends Controller
     public function edit(Project $project)
     {
         return view('posts.projects.edit', [
-            'project' => $project->load('images'),
-            'categories' => Category::all(),
+            'project' => $project->load('images', 'technologies'),
+            'categories' => Category::orderBy('name')->get(),
+            'technologies' => Technology::orderBy('name')->get(),
         ]);
     }
 
     public function update(Request $request, Project $project)
     {
         $validated = $request->validate([
-            'title' => 'required|max:255',
+            'title' => ['required', 'max:255', Rule::unique('projects', 'title')->ignore($project->id)],
+            'short_description' => 'nullable|max:255',
             'description' => 'required',
             'tech_stack' => 'required|max:255',
             'category_id' => 'required|exists:categories,id',
-            'status' => 'required|in:published,draft',
+            'status' => 'required|in:draft,published',
+            'project_date' => 'nullable|date',
+            'project_url' => 'nullable|url|max:255',
+            'repository_url' => 'nullable|url|max:255',
+            'technologies' => 'nullable|array',
+            'technologies.*' => 'exists:technologies,id',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp'
                 . '|max:2048|dimensions:min_width=400,min_height=300',
         ]);
+
+        // slug dipertahankan supaya link lama tidak rusak; hanya diisi bila masih kosong
+        if (empty($project->slug)) {
+            $validated['slug'] = Str::slug($validated['title']);
+        }
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         if ($request->hasFile('thumbnail')) {
             if ($project->thumbnail) {
@@ -79,7 +117,11 @@ class ProjectController extends Controller
                 ->store('projects/thumbnails', 'public');
         }
 
+        $technologyIds = $validated['technologies'] ?? [];
+        unset($validated['technologies']);
+
         $project->update($validated);
+        $project->technologies()->sync($technologyIds);
 
         return redirect()->route('projects.edit', $project)
             ->with('success', 'Project berhasil diperbarui.');
@@ -94,7 +136,7 @@ class ProjectController extends Controller
             Storage::disk('public')->delete($image->image);
         }
 
-        $project->delete(); // baris project_images ikut hilang (cascadeOnDelete)
+        $project->delete(); // baris project_images dan project_technology ikut hilang
 
         return redirect()->route('projects.index')
             ->with('success', 'Project dihapus.');

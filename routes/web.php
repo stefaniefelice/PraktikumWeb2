@@ -13,7 +13,7 @@ Route::get('/', fn() => view('home'))->name('home');
 Route::get('/about', fn() => view('about'))->name('about');
 Route::get('/education', fn() => view('education'))->name('education');
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
-Route::get('/portfolio/{project}', [PortfolioController::class, 'show'])->name('portfolio.show');
+Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
 // khusus admin
 Route::middleware(['auth', 'admin'])->group(function () {
