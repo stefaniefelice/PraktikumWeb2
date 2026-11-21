@@ -15,6 +15,15 @@
     <div class="col-6 col-md-3 mb-3"><x-stat-card label="Draft" :value="$draftProjects" color="text-secondary" /></div>
 </div>
 
+<div class="row mb-3">
+    <div class="col-6 col-xs-6 col-md-3 mb-3">
+        <x-stat-card label="Messages" :value="$totalMessages" color="#17a2b8" />
+    </div>
+    <div class="col-6 col-xs-6 col-md-3 mb-3">
+        <x-stat-card label="Belum Dibaca" :value="$unreadMessages" color="#dc3545" />
+    </div>
+</div>
+
 <div class="row mt-3">
     <div class="col-md-6">
         <h2 class="h5">Skill Teratas</h2>

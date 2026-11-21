@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\{Category, Project, Skill, Technology};
+use App\Models\{Category, Contact, Project, Skill, Technology};
 
 class DashboardController extends Controller
 {
@@ -18,6 +18,8 @@ class DashboardController extends Controller
             'topSkills' => Skill::orderByDesc('level')->take(3)->get(),
             'categories' => Category::withCount('projects')->get(),
             'latestProjects' => Project::with('category')->latest()->take(5)->get(),
+            'totalMessages'  => Contact::count(),
+            'unreadMessages' => Contact::where('is_read', false)->count(),
         ]);
     }
 }

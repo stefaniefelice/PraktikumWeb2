@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\PostController;
@@ -15,6 +17,11 @@ Route::get('/education', fn() => view('education'))->name('education');
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
 
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])
+    ->middleware('throttle:contact')
+    ->name('contact.store');
+
 // khusus admin
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
@@ -22,6 +29,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('posts', PostController::class);
     Route::resource('projects', ProjectController::class);
     Route::resource('skills', SkillController::class)->only(['index', 'edit', 'update']);
+    Route::resource('contacts', ContactAdminController::class)->only(['index', 'show']);
 
     Route::post('projects/{project}/images', [ProjectGalleryController::class, 'store'])
         ->name('projects.images.store');

@@ -5,9 +5,11 @@
     <a href="{{ route('education') }}">Education</a>
     <a href="{{ route('projects.index') }}">Projects</a>
     <a href="{{ route('portfolio.index') }}">Portfolio</a>
+    <a href="{{ route('contact') }}">Contact</a>
     @auth
         @if (Auth::user()->role === 'admin')
             <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ route('contacts.index') }}">Messages</a>
         @endif
         <a href="{{ route('profile.saya') }}">Profile Saya</a>
         <span>Halo, {{ Auth::user()->name }}</span>
