@@ -1,6 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
+@if (session('success'))
+    <div class="alert alert-success">{{ session('success') }}</div>
+@endif
+
 <h1 class="mb-4">Dashboard</h1>
 
 <div class="row">
@@ -21,6 +25,41 @@
     </div>
     <div class="col-6 col-xs-6 col-md-3 mb-3">
         <x-stat-card label="Belum Dibaca" :value="$unreadMessages" color="#dc3545" />
+    </div>
+</div>
+
+{{-- Tugas 2: Status Cache --}}
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h4>Status Cache</h4>
+        <table class="table table-sm">
+            @foreach ($cacheStatus as $key => $ada)
+                <tr>
+                    <td><code>{{ $key }}</code></td>
+                    <td>
+                        @if ($ada)
+                            <span style="background:#28a745;color:#fff;padding:2px 8px;border-radius:10px;font-size:.8em;">Tersimpan</span>
+                        @else
+                            <span style="background:#6c757d;color:#fff;padding:2px 8px;border-radius:10px;font-size:.8em;">Kosong</span>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+        <form method="POST" action="{{ route('dashboard.cache.clear') }}">
+            @csrf
+            <button type="submit" class="btn btn-warning btn-sm">Bersihkan Cache</button>
+        </form>
+    </div>
+</div>
+
+{{-- Tugas 4: Job Pending dan Gagal --}}
+<div class="row mb-3">
+    <div class="col-6 col-xs-6 col-md-3 mb-3">
+        <x-stat-card label="Job Pending" :value="$pendingJobs" color="#fd7e14" />
+    </div>
+    <div class="col-6 col-xs-6 col-md-3 mb-3">
+        <x-stat-card label="Job Gagal" :value="$failedJobs" color="#dc3545" />
     </div>
 </div>
 

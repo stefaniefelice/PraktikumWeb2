@@ -65,6 +65,12 @@
     <div class="form-group">
         <input type="file" name="images[]" class="form-control-file" accept="image/*" multiple>
     </div>
+    <div class="form-check mb-3">
+        <input type="hidden" name="is_featured" value="0">
+        <input type="checkbox" class="form-check-input" id="is_featured" name="is_featured" value="1"
+            @checked(old('is_featured', $project->is_featured ?? false))>
+        <label class="form-check-label" for="is_featured">Project unggulan (tampil di Beranda)</label>
+    </div>
     <button type="submit" class="btn btn-secondary">Upload</button>
 </form>
 

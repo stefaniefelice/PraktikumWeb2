@@ -20,6 +20,7 @@ class Project extends Model
         'project_url',
         'repository_url',
         'thumbnail',
+        'is_featured',
     ];
 
     protected $casts = [

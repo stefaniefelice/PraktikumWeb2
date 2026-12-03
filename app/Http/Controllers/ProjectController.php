@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Cache;
 
 class ProjectController extends Controller
 {
@@ -51,6 +52,7 @@ class ProjectController extends Controller
             'technologies.*' => 'exists:technologies,id',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp'
                 . '|max:2048|dimensions:min_width=400,min_height=300',
+            'is_featured' => 'sometimes|boolean',
         ]);
 
         $validated['slug'] = Str::slug($validated['title']);
@@ -66,6 +68,8 @@ class ProjectController extends Controller
 
         $project = Project::create($validated);
         $project->technologies()->attach($technologyIds);
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.index')
             ->with('success', 'Project berhasil ditambahkan.');
@@ -101,6 +105,7 @@ class ProjectController extends Controller
             'technologies.*' => 'exists:technologies,id',
             'thumbnail' => 'nullable|image|mimes:jpg,jpeg,png,webp'
                 . '|max:2048|dimensions:min_width=400,min_height=300',
+            'is_featured' => 'sometimes|boolean',
         ]);
 
         // slug dipertahankan supaya link lama tidak rusak; hanya diisi bila masih kosong
@@ -123,6 +128,8 @@ class ProjectController extends Controller
         $project->update($validated);
         $project->technologies()->sync($technologyIds);
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.edit', $project)
             ->with('success', 'Project berhasil diperbarui.');
     }
@@ -136,7 +143,9 @@ class ProjectController extends Controller
             Storage::disk('public')->delete($image->image);
         }
 
-        $project->delete(); // baris project_images dan project_technology ikut hilang
+        $project->delete(); // baris project_images dan project_technology ikut
+        
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.index')
             ->with('success', 'Project dihapus.');
