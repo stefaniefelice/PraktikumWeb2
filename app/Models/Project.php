@@ -2,31 +2,35 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class Project extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
-        'title',
-        'slug',
-        'short_description',
-        'description',
-        'tech_stack',
-        'category_id',
-        'status',
-        'project_date',
-        'is_featured',
-        'project_url',
-        'repository_url',
-        'thumbnail',
-        'is_featured',
+        'title', 'description', 'tech_stack',
+        'category_id', 'thumbnail', 'status', 'is_featured',
     ];
 
-    protected $casts = [
-        'project_date' => 'date',
-        'is_featured' => 'boolean',
-    ];
+    protected $casts = ['is_featured' => 'boolean'];
+
+    public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
+
+    public function images()
+    {
+        return $this->hasMany(ProjectImage::class)->orderBy('sort_order');
+    }
+
+    public function technologies()
+    {
+        return $this->belongsToMany(Technology::class);
+    }
 
     protected static function booted(): void
     {
@@ -43,20 +47,5 @@ class Project extends Model
                 $project->slug = $slug;
             }
         });
-    }
-
-    public function category()
-    {
-        return $this->belongsTo(Category::class);
-    }
-
-    public function technologies()
-    {
-        return $this->belongsToMany(Technology::class);
-    }
-
-    public function images()
-    {
-        return $this->hasMany(ProjectImage::class)->orderBy('sort_order')->orderBy('id');
     }
 }

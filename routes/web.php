@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
@@ -10,13 +11,12 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectGalleryController;
 use App\Http\Controllers\SkillController;
-use App\Http\Controllers\CategoryController;
 use Illuminate\Support\Facades\Route;
 
 // publik
-Route::get('/', fn() => view('home'))->name('home');
-Route::get('/about', fn() => view('about'))->name('about');
-Route::get('/education', fn() => view('education'))->name('education');
+Route::view('/', 'home')->name('home');
+Route::view('/about', 'about')->name('about');
+Route::view('/education', 'education')->name('education');
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
 Route::get('/beranda', [PortfolioController::class, 'home'])->name('beranda');
@@ -48,7 +48,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 });
 
 // wajib login (semua role)
-Route::middleware('auth')->get('/profile-saya', fn() => view('profile-saya'))
-    ->name('profile.saya');
+Route::view('/profile-saya', 'profile-saya')->middleware('auth')->name('profile.saya');
 
 require __DIR__.'/auth.php';
