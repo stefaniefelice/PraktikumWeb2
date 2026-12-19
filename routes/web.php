@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Route;
 // publik
 Route::view('/', 'home')->name('home');
 Route::view('/about', 'about')->name('about');
-Route::view('/education', 'education')->name('education');
+Route::get('/education', [PortfolioController::class, 'education'])->name('education');
 Route::get('/portfolio', [PortfolioController::class, 'index'])->name('portfolio.index');
 Route::get('/portfolio/{project:slug}', [PortfolioController::class, 'show'])->name('portfolio.show');
 Route::get('/beranda', [PortfolioController::class, 'home'])->name('beranda');

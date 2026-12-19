@@ -1,63 +1,139 @@
 @extends('layouts.app')
 
-@section('content')
-<h1>Beranda Portofolio (Production)</h1>
+@section('title', 'Beranda Portofolio — Stefanie Felice')
 
-<h4>Project Unggulan</h4>
-<div class="row mb-4">
-    @forelse ($featured as $project)
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                @if ($project->thumbnail)
-                    <img src="{{ asset('storage/' . $project->thumbnail) }}"
-                         alt="{{ $project->title }}" class="card-img-top img-fluid">
-                @endif
-                <div class="card-body">
-                    <h5 class="card-title">{{ $project->title }}</h5>
-                    <p class="text-muted small">{{ $project->category?->name ?? '-' }}</p>
-                    <a href="{{ route('portfolio.show', $project) }}">Lihat detail</a>                </div>
+@section('content')
+<div class="page-intro">
+    <div class="d-flex flex-wrap align-items-end justify-content-between" style="gap: 1.25rem;">
+        <div>
+            <span class="section-kicker">Highlight</span>
+            <h1 class="mb-2" style="font-size: 2.35rem;">Beranda Portofolio</h1>
+            <p class="mb-0" style="color: var(--berry-700); max-width: 600px;">
+                Kumpulan karya pilihan, keahlian, serta perjalanan pengalaman dan pendidikan saya.
+            </p>
+        </div>
+        <a href="{{ route('portfolio.index') }}" class="btn btn-pink">Lihat Semua Karya &rarr;</a>
+    </div>
+</div>
+
+<section class="section-block">
+    <div class="d-flex align-items-baseline justify-content-between mb-4">
+        <h2 class="h3 mb-0">Project Unggulan</h2>
+        <span class="small font-weight-semibold" style="color: var(--berry-500);">{{ $featured->count() }} karya pilihan</span>
+    </div>
+
+    <div class="row">
+        @forelse ($featured as $project)
+            <div class="col-md-4 mb-4">
+                <article class="pink-card pink-card-hover h-100 d-flex flex-column overflow-hidden">
+                    <div class="pink-thumb-frame">
+                        @if ($project->thumbnail)
+                            <img src="{{ asset('storage/' . $project->thumbnail) }}" alt="{{ $project->title }}">
+                        @else
+                            <div class="pink-thumb-placeholder">{{ $project->category?->name ?? 'Project' }}</div>
+                        @endif
+                    </div>
+                    <div class="p-4 d-flex flex-column flex-grow-1">
+                        <div class="mb-2">
+                            <span class="pink-badge">{{ $project->category?->name ?? '-' }}</span>
+                        </div>
+                        <h3 class="h5 mb-2">{{ $project->title }}</h3>
+                        @if ($project->short_description)
+                            <p class="small mb-4" style="color: var(--berry-700);">{{ $project->short_description }}</p>
+                        @endif
+                        <div class="mt-auto pt-2">
+                            <a href="{{ route('portfolio.show', $project) }}" class="small font-weight-bold">Lihat detail &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        @empty
+            <div class="col-12">
+                <div class="pink-soft-panel p-5 text-center">
+                    <p class="mb-0" style="color: var(--berry-500);">Belum ada project unggulan.</p>
+                </div>
+            </div>
+        @endforelse
+    </div>
+</section>
+
+<section class="section-block">
+    <div class="row">
+        <div class="col-lg-7 mb-4 mb-lg-0 pr-lg-4">
+            <div class="pink-card p-4 p-lg-5 h-100">
+                <span class="section-kicker">Kemampuan</span>
+                <h2 class="h4 mb-4">Skill</h2>
+                @forelse ($skills as $skill)
+                    <div class="mb-4 last:mb-0">
+                        <div class="d-flex justify-content-between small font-weight-bold mb-2">
+                            <span>{{ $skill->name }}</span>
+                            <span style="color: var(--pink-600);">{{ $skill->level }}%</span>
+                        </div>
+                        <div class="pink-progress">
+                            <div class="pink-progress-bar" style="width: {{ min(100, max(0, (int) $skill->level)) }}%;"></div>
+                        </div>
+                    </div>
+                @empty
+                    <p class="small mb-0" style="color: var(--berry-500);">Belum ada data skill.</p>
+                @endforelse
             </div>
         </div>
-    @empty
-        <p>Belum ada project unggulan.</p>
-    @endforelse
-</div>
 
-<div class="row mb-4">
-    <div class="col-md-6">
-        <h4>Skill</h4>
-        <ul>
-            @foreach ($skills as $skill)
-                <li>{{ $skill->name }} ({{ $skill->level }}%)</li>
-            @endforeach
-        </ul>
+        <div class="col-lg-5">
+            <div class="pink-soft-panel p-4 p-lg-5 h-100">
+                <span class="section-kicker">Bidang Karya</span>
+                <h2 class="h4 mb-4">Kategori</h2>
+                <div class="d-flex flex-wrap" style="gap: 0.65rem;">
+                    @forelse ($categories as $category)
+                        <a href="{{ route('portfolio.index', ['category' => $category->slug]) }}" class="pink-badge" style="font-size: 0.88rem; padding: 0.5rem 1.15rem;">
+                            {{ $category->name }}
+                        </a>
+                    @empty
+                        <p class="small mb-0" style="color: var(--berry-500);">Belum ada kategori.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-md-6">
-        <h4>Kategori</h4>
-        <ul>
-            @foreach ($categories as $category)
-                <li>{{ $category->name }}</li>
-            @endforeach
-        </ul>
-    </div>
-</div>
+</section>
 
-<div class="row mb-4">
-    <div class="col-md-6">
-        <h4>Pengalaman</h4>
-        <ul>
-            @foreach ($experiences as $item)
-                <li>{{ $item->position }} - {{ $item->company }} ({{ $item->period }})</li>
-            @endforeach
-        </ul>
+<section class="pt-3">
+    <div class="row">
+        <div class="col-md-6 mb-5 mb-md-0 pr-md-4">
+            <span class="section-kicker">Karir &amp; Organisasi</span>
+            <h2 class="h4 mb-4">Pengalaman</h2>
+            @if ($experiences->count())
+                <div class="pink-timeline">
+                    @foreach ($experiences as $item)
+                        <div class="pink-timeline-item">
+                            <div class="font-weight-bold">{{ $item->position }}</div>
+                            <div class="small mt-1" style="color: var(--berry-700);">{{ $item->company }}</div>
+                            <span class="pink-badge pink-badge-soft mt-2">{{ $item->period }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="small mb-0" style="color: var(--berry-500);">Belum ada data pengalaman.</p>
+            @endif
+        </div>
+
+        <div class="col-md-6 pl-md-4">
+            <span class="section-kicker">Studi</span>
+            <h2 class="h4 mb-4">Pendidikan</h2>
+            @if ($educations->count())
+                <div class="pink-timeline">
+                    @foreach ($educations as $item)
+                        <div class="pink-timeline-item">
+                            <div class="font-weight-bold">{{ $item->institution }}</div>
+                            <div class="small mt-1" style="color: var(--berry-700);">{{ $item->major }}</div>
+                            <span class="pink-badge pink-badge-soft mt-2">{{ $item->period }}</span>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <p class="small mb-0" style="color: var(--berry-500);">Belum ada data pendidikan.</p>
+            @endif
+        </div>
     </div>
-    <div class="col-md-6">
-        <h4>Pendidikan</h4>
-        <ul>
-            @foreach ($educations as $item)
-                <li>{{ $item->institution }} - {{ $item->major }} ({{ $item->period }})</li>
-            @endforeach
-        </ul>
-    </div>
-</div>
+</section>
 @endsection

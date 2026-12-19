@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Category;
+use App\Models\Education;
+use App\Models\Experience;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\Technology;
@@ -31,6 +33,24 @@ class PortfolioDataSeeder extends Seeder
         foreach ($skills as $name => $level) {
             Skill::firstOrCreate(['name' => $name], ['level' => $level]);
         }
+
+        Education::firstOrCreate(
+            ['institution' => 'SMA Negeri 2 Jakarta', 'period' => '2022 - 2025'],
+            ['major' => 'Jakarta']
+        );
+        Education::firstOrCreate(
+            ['institution' => 'Universitas Gadjah Mada', 'period' => '2025 - sekarang'],
+            ['major' => 'D-IV Teknologi Rekayasa Perangkat Lunak']
+        );
+
+        Experience::firstOrCreate(
+            ['position' => 'Co-Fasilitator', 'company' => 'PIONIR GADJAH MADA 2026'],
+            ['period' => '2026']
+        );
+        Experience::firstOrCreate(
+            ['position' => 'Koordinator Acara', 'company' => 'PORSENIGAMA 2026'],
+            ['period' => '2026']
+        );
 
         // project lama (dari pertemuan sebelumnya) belum punya kategori
         $web = Category::where('name', 'Web')->first();

@@ -83,4 +83,12 @@ class PortfolioController extends Controller
             'featured', 'skills', 'categories', 'experiences', 'educations'
         ));
     }
+
+    public function education()
+    {
+        $educations = Cache::remember('portfolio.educations', 3600, fn () =>
+            Education::orderByDesc('id')->get());
+
+        return view('education', compact('educations'));
+    }
 }

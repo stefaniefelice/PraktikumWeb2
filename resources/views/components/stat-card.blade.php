@@ -1,7 +1,5 @@
-@props(['label', 'value', 'color' => 'text-primary'])
-<div class="card shadow-sm h-100">
-    <div class="card-body">
-        <div class="small text-muted text-uppercase">{{ $label }}</div>
-        <div class="h2 font-weight-bold {{ $color }} mt-2 mb-0">{{ $value }}</div>
-    </div>
+@props(['label', 'value', 'color' => ''])
+<div class="pink-card h-100 p-3 p-md-4">
+    <div class="small font-weight-bold text-uppercase" style="color: var(--berry-500); letter-spacing: 0.04em;">{{ $label }}</div>
+    <div class="h2 font-weight-bold mt-2 mb-0 {{ $color }}" style="color: var(--berry-900);">{{ $value }}</div>
 </div>

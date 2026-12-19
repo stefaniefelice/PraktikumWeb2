@@ -11,11 +11,15 @@ class Project extends Model
     use HasFactory;
 
     protected $fillable = [
-        'title', 'description', 'tech_stack',
-        'category_id', 'thumbnail', 'status', 'is_featured',
+        'title', 'slug', 'short_description', 'description', 'tech_stack',
+        'category_id', 'thumbnail', 'status', 'project_date', 'is_featured',
+        'project_url', 'repository_url',
     ];
 
-    protected $casts = ['is_featured' => 'boolean'];
+    protected $casts = [
+        'project_date' => 'date',
+        'is_featured' => 'boolean',
+    ];
 
     public function category()
     {
