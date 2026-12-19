@@ -2,24 +2,38 @@
 
 @section('title', 'Beranda Portofolio — Stefanie Felice')
 
+@php
+    $profilePhoto = collect(['images/profile.jpg', 'images/profile.jpeg', 'images/profile.png', 'images/profile.webp'])
+        ->first(fn ($path) => file_exists(public_path($path)));
+@endphp
+
 @section('content')
 <div class="page-intro">
-    <div class="d-flex flex-wrap align-items-end justify-content-between" style="gap: 1.25rem;">
-        <div>
-            <span class="section-kicker">Highlight</span>
-            <h1 class="mb-2" style="font-size: 2.35rem;">Beranda Portofolio</h1>
-            <p class="mb-0" style="color: var(--berry-700); max-width: 600px;">
-                Kumpulan karya pilihan, keahlian, serta perjalanan pengalaman dan pendidikan saya.
-            </p>
+    <div class="d-flex flex-wrap align-items-center justify-content-between" style="gap: 1.5rem;">
+        <div class="d-flex align-items-center" style="gap: 1.25rem;">
+            <div class="creative-photo-mini d-flex align-items-center justify-content-center">
+                @if ($profilePhoto)
+                    <img src="{{ asset($profilePhoto) }}" alt="Stefanie Felice">
+                @else
+                    <span class="font-display font-weight-bold" style="font-size: 1.5rem; color: var(--pink-600);">SF</span>
+                @endif
+            </div>
+            <div>
+                <span class="section-kicker">Portfolio</span>
+                <h1 class="mb-2" style="font-size: 2.25rem;">Beranda Portofolio</h1>
+                <p class="mb-0" style="color: var(--berry-700); max-width: 560px;">
+                    Ringkasan project pilihan, keterampilan, pengalaman, dan riwayat pendidikan saya.
+                </p>
+            </div>
         </div>
-        <a href="{{ route('portfolio.index') }}" class="btn btn-pink">Lihat Semua Karya &rarr;</a>
+        <a href="{{ route('portfolio.index') }}" class="btn btn-pink">Lihat semua project &rarr;</a>
     </div>
 </div>
 
 <section class="section-block">
     <div class="d-flex align-items-baseline justify-content-between mb-4">
         <h2 class="h3 mb-0">Project Unggulan</h2>
-        <span class="small font-weight-semibold" style="color: var(--berry-500);">{{ $featured->count() }} karya pilihan</span>
+        <span class="small font-weight-semibold" style="color: var(--berry-500);">{{ $featured->count() }} project</span>
     </div>
 
     <div class="row">
@@ -81,7 +95,7 @@
 
         <div class="col-lg-5">
             <div class="pink-soft-panel p-4 p-lg-5 h-100">
-                <span class="section-kicker">Bidang Karya</span>
+                <span class="section-kicker">Bidang</span>
                 <h2 class="h4 mb-4">Kategori</h2>
                 <div class="d-flex flex-wrap" style="gap: 0.65rem;">
                     @forelse ($categories as $category)
@@ -100,7 +114,7 @@
 <section class="pt-3">
     <div class="row">
         <div class="col-md-6 mb-5 mb-md-0 pr-md-4">
-            <span class="section-kicker">Karir &amp; Organisasi</span>
+            <span class="section-kicker">Pengalaman</span>
             <h2 class="h4 mb-4">Pengalaman</h2>
             @if ($experiences->count())
                 <div class="pink-timeline">

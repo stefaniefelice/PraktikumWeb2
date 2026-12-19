@@ -4,10 +4,10 @@
 
 @section('content')
 <div class="page-intro">
-    <span class="section-kicker">Arsip Karya</span>
+    <span class="section-kicker">Projects</span>
     <h1 class="mb-2" style="font-size: 2.35rem;">Portfolio</h1>
     <p class="mb-0" style="color: var(--berry-700); max-width: 600px;">
-        Jelajahi berbagai project yang pernah saya kerjakan berdasarkan kategori maupun teknologi.
+        Daftar project yang pernah saya kerjakan.
     </p>
 </div>
 

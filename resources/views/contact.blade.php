@@ -9,7 +9,7 @@
             <span class="section-kicker">Kontak</span>
             <h1 class="mb-2" style="font-size: 2.35rem;">Hubungi Saya</h1>
             <p class="mb-0" style="color: var(--berry-700);">
-                Tertarik berdiskusi tentang desain, proyek web, atau kolaborasi? Kirim pesan melalui form di bawah ini.
+                Silakan kirim pesan melalui formulir di bawah ini.
             </p>
         </div>
 

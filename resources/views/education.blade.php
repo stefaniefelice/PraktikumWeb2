@@ -22,9 +22,9 @@
 @section('content')
 <div class="page-intro">
     <span class="section-kicker">Akademik</span>
-    <h1 class="mb-3" style="font-size: 2.35rem;">Riwayat Pendidikan</h1>
+    <h1 class="mb-2" style="font-size: 2.35rem;">Riwayat Pendidikan</h1>
     <p class="mb-0" style="color: var(--berry-700); max-width: 640px;">
-        Latar belakang pendidikan yang membentuk dasar saya dalam desain dan rekayasa perangkat lunak.
+        Riwayat pendidikan formal yang pernah dan sedang saya tempuh.
     </p>
 </div>
 
